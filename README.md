@@ -2,6 +2,24 @@
 
 面向实体商贸经营者的本机工作台。微信小程序和离线网页版共用一套业务逻辑，首次打开从空账本开始。店主可以自己录入商品、员工和资金账户，按经营习惯设置字段和审批步骤。
 
+## 运行截图
+
+以下截图来自离线网页版的手机尺寸视图，使用同一份虚构账本。示例店当天签收 5 单，销售额为 24,444 元，已回款 19,984 元，财务页可核对剩余应收的 4,460 元。截图数据不随程序载入。
+
+| 经营首页 | 商品库存 | 财务中心 |
+| :---: | :---: | :---: |
+| [![经营首页，展示今日销售额和待办](docs/screenshots/home.png)](docs/screenshots/home.png) | [![库存列表，展示包装规格和剩余箱数](docs/screenshots/stock.png)](docs/screenshots/stock.png) | [![财务中心，展示应收应付和账户余额](docs/screenshots/finance.png)](docs/screenshots/finance.png) |
+
+<details>
+<summary>查看人员管理、经营明细和自定义设置</summary>
+
+| 人员管理 | 经营明细 | 自定义设置 |
+| :---: | :---: | :---: |
+| [![人员管理，展示部门和员工状态](docs/screenshots/team.png)](docs/screenshots/team.png) | [![经营明细，展示毛利和七天销售趋势](docs/screenshots/summary.png)](docs/screenshots/summary.png) | [![我的企业，展示字段、薪酬和审批设置](docs/screenshots/custom.png)](docs/screenshots/custom.png) |
+
+</details>
+
+
 ## 已实现的功能
 
 | 入口 | 可以做什么 |

@@ -26,6 +26,7 @@
   },
   "packOptions": {
     "ignore": [
+      { "value": "docs", "type": "folder" },
       {
         "value": "preview.html",
         "type": "file"
