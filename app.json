@@ -1,0 +1,13 @@
+{
+  "pages": [
+    "pages/main/main"
+  ],
+  "window": {
+    "navigationStyle": "custom",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f3f6fb",
+    "navigationBarTitleText": "掌柜star"
+  },
+  "style": "v2",
+  "lazyCodeLoading": "requiredComponents"
+}

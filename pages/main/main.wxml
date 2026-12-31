@@ -1,0 +1,92 @@
+<template name="leaf">
+ <image wx:if="{{n.i}}" class="{{n.c}}" src="/images/{{n.i}}.png" data-a="{{n.a}}" bindtap="tap" />
+ <picker wx:elif="{{n.mode === 'select'}}" range="{{n.labels}}" value="{{n.idx}}" data-key="{{n.field}}" data-keys="{{n.keys}}" bindchange="pick"><view class="input">{{n.label}}  ▾</view></picker>
+ <picker wx:elif="{{n.mode === 'date'}}" mode="date" value="{{n.val}}" data-key="{{n.field}}" bindchange="pick"><view class="input">{{n.val || '选择日期'}}  ▾</view></picker>
+ <input wx:elif="{{n.field}}" class="{{n.c}}" value="{{n.val}}" placeholder="{{n.placeholder}}" data-key="{{n.field}}" type="{{n.mode === 'number' ? 'digit' : 'text'}}" bindinput="onTyping" bindblur="leaveField" />
+ <view wx:else class="{{n.c}}" data-a="{{n.a}}" bindtap="tap">{{n.t}}</view>
+</template>
+<template name="level0">
+ <view wx:if="{{n.k}}" class="{{n.c}}" style="{{n.s}}" data-a="{{n.a}}" bindtap="tap">
+  <block wx:key="uid" wx:for="{{n.k}}"><template is="level1" data="{{n:item}}"/></block>
+ </view>
+ <template wx:else is="leaf" data="{{n:n}}"/>
+</template>
+<template name="level1">
+ <view wx:if="{{n.k}}" class="{{n.c}}" style="{{n.s}}" data-a="{{n.a}}" bindtap="tap">
+  <block wx:key="uid" wx:for="{{n.k}}"><template is="level2" data="{{n:item}}"/></block>
+ </view>
+ <template wx:else is="leaf" data="{{n:n}}"/>
+</template>
+<template name="level2">
+ <view wx:if="{{n.k}}" class="{{n.c}}" style="{{n.s}}" data-a="{{n.a}}" bindtap="tap">
+  <block wx:key="uid" wx:for="{{n.k}}"><template is="level3" data="{{n:item}}"/></block>
+ </view>
+ <template wx:else is="leaf" data="{{n:n}}"/>
+</template>
+<template name="level3">
+ <view wx:if="{{n.k}}" class="{{n.c}}" style="{{n.s}}" data-a="{{n.a}}" bindtap="tap">
+  <block wx:key="uid" wx:for="{{n.k}}"><template is="level4" data="{{n:item}}"/></block>
+ </view>
+ <template wx:else is="leaf" data="{{n:n}}"/>
+</template>
+<template name="level4">
+ <view wx:if="{{n.k}}" class="{{n.c}}" style="{{n.s}}" data-a="{{n.a}}" bindtap="tap">
+  <block wx:key="uid" wx:for="{{n.k}}"><template is="level5" data="{{n:item}}"/></block>
+ </view>
+ <template wx:else is="leaf" data="{{n:n}}"/>
+</template>
+<template name="level5">
+ <view wx:if="{{n.k}}" class="{{n.c}}" style="{{n.s}}" data-a="{{n.a}}" bindtap="tap">
+  <block wx:key="uid" wx:for="{{n.k}}"><template is="level6" data="{{n:item}}"/></block>
+ </view>
+ <template wx:else is="leaf" data="{{n:n}}"/>
+</template>
+<template name="level6">
+ <view wx:if="{{n.k}}" class="{{n.c}}" style="{{n.s}}" data-a="{{n.a}}" bindtap="tap">
+  <block wx:key="uid" wx:for="{{n.k}}"><template is="level7" data="{{n:item}}"/></block>
+ </view>
+ <template wx:else is="leaf" data="{{n:n}}"/>
+</template>
+<template name="level7">
+ <view wx:if="{{n.k}}" class="{{n.c}}" style="{{n.s}}" data-a="{{n.a}}" bindtap="tap">
+  <block wx:key="uid" wx:for="{{n.k}}"><template is="level8" data="{{n:item}}"/></block>
+ </view>
+ <template wx:else is="leaf" data="{{n:n}}"/>
+</template>
+<template name="level8">
+ <view wx:if="{{n.k}}" class="{{n.c}}" style="{{n.s}}" data-a="{{n.a}}" bindtap="tap">
+  <block wx:key="uid" wx:for="{{n.k}}"><template is="level9" data="{{n:item}}"/></block>
+ </view>
+ <template wx:else is="leaf" data="{{n:n}}"/>
+</template>
+<template name="level9">
+ <view wx:if="{{n.k}}" class="{{n.c}}" style="{{n.s}}" data-a="{{n.a}}" bindtap="tap">
+  <block wx:key="uid" wx:for="{{n.k}}"><template is="level10" data="{{n:item}}"/></block>
+ </view>
+ <template wx:else is="leaf" data="{{n:n}}"/>
+</template>
+<template name="level10">
+ <view wx:if="{{n.k}}" class="{{n.c}}" style="{{n.s}}" data-a="{{n.a}}" bindtap="tap">
+  <block wx:key="uid" wx:for="{{n.k}}"><template is="leaf" data="{{n:item}}"/></block>
+ </view>
+ <template wx:else is="leaf" data="{{n:n}}"/>
+</template>
+<view wx:if="{{!ready}}" class="app loading">
+ <image src="/images/logo.png" class="avatar" />
+ <view class="title">掌柜star</view>
+ <view class="hint">{{loadError || '正在打开本机账本'}}</view>
+ <view wx:if="{{loadError}}" class="btn mini" bindtap="loadLedger">重新读取</view>
+</view>
+<view wx:else class="app">
+ <view class="top" style="padding-top:{{pad}}px;height:{{pad+bar}}px">
+  <image wx:if="{{root}}" src="/images/logo.png" class="headLogo"/>
+  <view wx:else class="back" data-a="back" bindtap="tap"><image src="/images/ChevronLeftn.png" class="ic"/></view>
+  <view class="heading">{{heading}}</view>
+ </view>
+ <view class="content {{root?'hasNav':''}}">
+  <block wx:key="uid" wx:for="{{body}}"><template is="level0" data="{{n:item}}"/></block>
+ </view>
+ <view wx:if="{{root}}" class="nav">
+  <view wx:for="{{nav}}" wx:key="a" class="navItem {{item.a===p?'active':''}}" data-a="{{item.a}}" bindtap="tap"><image class="navIcon" src="/images/{{item.i}}.png"/>{{item.label}}</view>
+ </view>
+</view>

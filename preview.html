@@ -1,0 +1,29 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>掌柜star</title><link rel="icon" type="image/png" href="ICONURL">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0}body,input,select{font-family:"Microsoft YaHei",sans-serif}
+#css{}
+input,select{outline:none;border:0;min-width:0;font:inherit}input:focus,select:focus{box-shadow:0 0 0 2px #397aff}
+.searchInput:focus{box-shadow:none}
+[data-a]{cursor:pointer;touch-action:manipulation}
+[data-a]:active{opacity:.72}
+.capsule{display:flex;margin-left:auto;align-items:center;background:#ffffffa3;border-radius:30px;border:1px solid #18386b20;height:32px}
+.cap{display:flex;width:42px;height:32px;align-items:center;justify-content:center}
+.cap+.cap:before{content:'';position:absolute;margin-right:42px;height:17px;border-left:1px solid #c1cbd9}
+.ring{width:17px;height:17px;border:2px solid #182941;border-radius:50%;display:grid;place-items:center}
+.ring:before{content:'';border-radius:50%;width:7px;height:7px;background:#182941}
+#toast{position:fixed;z-index:33;bottom:17%;left:50%;transform:translateX(-50%);padding:12px 19px;border-radius:13px;color:white;background:#142c4bee;line-height:1.6;font-size:14px;pointer-events:none;text-align:center;width:max-content;max-width:min(88%,370px)}
+#toast:empty{display:none}
+.shell{position:relative;background:#f3f6fb}
+.app{min-height:100dvh}
+@media(min-width:620px){
+body{background:radial-gradient(ellipse at 80% 34%,#d4e3ff,transparent 52%),radial-gradient(ellipse at 12% 70%,#cedfff,transparent 50%),#eef4fc;display:grid;place-items:center;height:100dvh}
+.shell{width:432px;height:min(920px,96dvh);border-radius:36px;box-shadow:0 30px 90px #2247792e,0 6px 16px #15448912;border:7px solid #ffffffed;overflow:hidden;transform:translateZ(0)}
+.app{min-height:100%;height:100%;overflow:auto;scrollbar-width:none}
+.app::-webkit-scrollbar{display:none}
+.nav{position:absolute}
+.top{padding-top:3px}
+}
+</style></head><body><div class="shell"><main id="app" class="app"></main><div id="navbar"></div><div id="toast" role="status"></div></div>
+<script>/*appcode*/</script>
+<script>const images=/*images*/{}
+</script><script>/*events*/</script></body></html>

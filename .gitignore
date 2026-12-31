@@ -1,0 +1,12 @@
+project.private.config.json
+.env
+.env.*
+*.pem
+*.key
+*.log
+*.zip
+node_modules/
+miniprogram_npm/
+.DS_Store
+Thumbs.db
+/掌柜star.html
